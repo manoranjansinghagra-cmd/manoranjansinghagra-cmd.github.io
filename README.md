@@ -65,3 +65,10 @@ Upload all ZIP contents to the website's publish directory, replacing the existi
 - Upload `site-updates.json` beside `index.html` to publish cards in the new Latest Portfolio Updates section.
 - Back up the JSON before replacing it. Import JSON to restore a previous export.
 - IMPORTANT: This is a static-site content preparation workspace, not a secure server-side CMS or authenticated private admin system. It contains no server authentication. Do not enter confidential information. Anyone who knows the admin URL can open the editor; published JSON is public.
+
+
+## V54 Publishing Fix
+- Improved the public updates loader with a fresh cache-busting request on every page load.
+- The Updates section now explains whether the JSON file is missing, empty or unreadable.
+- Added a direct verification step: open https://manoranjansingh.in/site-updates.json after upload and confirm the exported entries are visible.
+- Upload the exported JSON file into exactly the same directory as index.html. Do not upload the empty starter JSON over the exported file.

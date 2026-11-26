@@ -15,7 +15,7 @@
 <meta name="theme-color" content="#071321">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="format-detection" content="telephone=yes">
-<meta property="og:title" content="Manoranjan Singh | Executive Signature Portfolio · V53">
+<meta property="og:title" content="Manoranjan Singh | Executive Signature Portfolio · V54">
 <meta property="og:description" content="DGM & Above target profile | Power Transmission | TBCB | EPC | Infrastructure">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://manoranjansingh.in/">
@@ -899,12 +899,20 @@ document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLower
   const target = document.getElementById('publishedUpdates');
   if (!target) return;
   const escapeHTML = (value) => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const fileUrl = new URL('./site-updates.json', window.location.href);
+  fileUrl.searchParams.set('v', String(Date.now()));
   try {
-    const response = await fetch('./site-updates.json?v=53', {cache:'no-store'});
-    if (!response.ok) return;
+    const response = await fetch(fileUrl.toString(), {cache:'no-store'});
+    if (!response.ok) {
+      target.innerHTML = '<p class="muted">Updates file not found. Upload the exported <strong>site-updates.json</strong> into the same hosting folder as <strong>index.html</strong>.</p>';
+      return;
+    }
     const payload = await response.json();
     const entries = Array.isArray(payload.entries) ? payload.entries.filter(x => x && x.title && x.description) : [];
-    if (!entries.length) { target.innerHTML = '<p class="muted">No new portfolio updates have been published yet.</p>'; return; }
+    if (!entries.length) {
+      target.innerHTML = '<p class="muted">No published updates found. Add an entry in Admin Studio, export the JSON file, and upload it beside index.html.</p>';
+      return;
+    }
     target.innerHTML = entries.slice(0,18).map(item => {
       const image = item.image ? `<img loading="lazy" decoding="async" src="${escapeHTML(item.image)}" alt="${escapeHTML(item.title)}">` : '';
       const meta = [item.category, item.date].filter(Boolean).map(escapeHTML).join(' · ');
@@ -912,7 +920,7 @@ document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLower
       return `<article class="update-card reveal">${image ? `<div class="update-image">${image}</div>` : ''}<div class="update-content"><small>${meta || 'PORTFOLIO UPDATE'}</small><h3>${escapeHTML(item.title)}</h3><p>${escapeHTML(item.description)}</p>${link}</div></article>`;
     }).join('');
   } catch (error) {
-    target.innerHTML = '<p class="muted">Portfolio updates are not available right now.</p>';
+    target.innerHTML = '<p class="muted">Could not read site-updates.json. Check that it is valid JSON and publicly accessible beside index.html.</p>';
   }
 })();
 </script>
