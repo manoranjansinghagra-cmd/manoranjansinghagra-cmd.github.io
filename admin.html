@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Portfolio Admin Studio | Manoranjan Singh</title>
+<style>
+:root{--bg:#071321;--panel:#0d2031;--panel2:#10283c;--line:#29445a;--gold:#e4bd68;--gold2:#f6dda0;--text:#edf3f7;--muted:#aabac8;--danger:#ff8585;--green:#77dfad}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top right,#15334b 0,transparent 40%),var(--bg);color:var(--text);font:15px/1.55 Inter,Segoe UI,Arial,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#06111dee;backdrop-filter:blur(15px);border-bottom:1px solid var(--line);padding:15px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-weight:800;letter-spacing:.3px}.brand span{color:var(--gold)}.header-actions{display:flex;gap:8px;flex-wrap:wrap}
+button,.btn{border:1px solid #8f713c;background:linear-gradient(145deg,#f3d58f,#bd8c3b);color:#101923;border-radius:10px;padding:10px 14px;font-weight:800;cursor:pointer;text-decoration:none;font-size:12px}
+button.secondary,.btn.secondary{background:#10283c;color:var(--gold2);border-color:var(--line)}
+button.danger{background:#381d27;color:#ffc0c0;border-color:#71414c}
+main{max-width:1180px;margin:28px auto;padding:0 18px 70px}
+.intro{padding:25px;border:1px solid #8f713c66;border-radius:20px;background:linear-gradient(130deg,#152d40,#0b1b2a);margin-bottom:20px}
+.eyebrow{font-size:10px;letter-spacing:1.7px;color:var(--gold);font-weight:900}.intro h1{font-size:clamp(25px,4vw,38px);margin:8px 0}.intro p{color:var(--muted);max-width:780px;margin:0}
+.notice{margin-top:16px;padding:12px 14px;border-radius:12px;background:#392e1c;border:1px solid #806637;color:#f5dfac;font-size:12px}
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px}
+aside,.panel{border:1px solid var(--line);border-radius:17px;background:#0b1c2b;padding:16px}
+aside{align-self:start;position:sticky;top:86px}
+.navtab{width:100%;display:block;text-align:left;margin:0 0 7px;background:transparent;color:var(--muted);border:1px solid transparent}.navtab.active{color:var(--gold2);background:#d6ad5514;border-color:#d6ad5550}
+.panel h2{font-size:21px;margin:0 0 6px}.sub{color:var(--muted);font-size:12px;margin:0 0 18px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}
+label{font-size:11px;color:var(--gold2);font-weight:800;letter-spacing:.3px}
+input,textarea,select{width:100%;background:#071522;border:1px solid #34516a;border-radius:9px;padding:11px;color:var(--text);font:inherit;font-size:13px}
+textarea{min-height:105px;resize:vertical}
+.actions{display:flex;gap:8px;flex-wrap:wrap;grid-column:1/-1;margin-top:4px}
+.list{display:grid;gap:9px;margin-top:20px}.entry{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:13px;border:1px solid var(--line);border-radius:12px;background:#102437}
+.entry strong{display:block}.entry small{color:var(--gold2)}.entry p{font-size:12px;color:var(--muted);margin:5px 0 0}.entry-actions{display:flex;gap:6px;flex-shrink:0}
+.empty{padding:22px;text-align:center;border:1px dashed #38536a;border-radius:12px;color:var(--muted);font-size:13px}
+.status{font-size:12px;color:var(--green);min-height:20px;margin-top:10px}
+.help{font-size:12px;color:var(--muted);line-height:1.65;margin-top:18px}.help code{color:var(--gold2)}
+@media(max-width:760px){.layout{grid-template-columns:1fr}aside{position:static;display:grid;grid-template-columns:repeat(2,1fr);gap:6px}.navtab{margin:0}form{grid-template-columns:1fr}.field.full{grid-column:auto}.entry{flex-direction:column}.entry-actions{width:100%}}
+</style>
+</head>
+<body>
+<header><div class="brand">MS <span>·</span> PORTFOLIO ADMIN STUDIO</div><div class="header-actions"><a class="btn secondary" href="./index.html" target="_blank" rel="noopener">View Website ↗</a><button id="exportTop">Export Updates JSON</button></div></header>
+<main>
+<section class="intro"><div class="eyebrow">CONTENT MANAGEMENT WORKSPACE · V53</div><h1>Manage your professional portfolio.</h1><p>Add project announcements, photo highlights, awards and career milestones. Prepare updates here, then export one JSON file and upload it alongside your website to publish them.</p><div class="notice"><strong>Publishing note:</strong> This is a static-site admin workspace, not a secure server CMS. Drafts stay in this browser. Exported updates become public only after you upload <code>site-updates.json</code> to your hosting folder. Do not enter confidential or sensitive information here.</div></section>
+<div class="layout">
+<aside>
+<button class="navtab active" data-kind="project">＋ Project update</button>
+<button class="navtab" data-kind="photo">▧ Photo highlight</button>
+<button class="navtab" data-kind="award">✦ Award / recognition</button>
+<button class="navtab" data-kind="career">◎ Career milestone</button>
+<button class="navtab" data-kind="general">✎ General update</button>
+<button class="navtab" data-kind="all">☷ All entries</button>
+<button class="navtab" data-kind="backup">⇧ Import / backup</button>
+</aside>
+<section class="panel">
+<div id="editor">
+<h2 id="formTitle">Add a project update</h2><p class="sub">Fields marked by their labels are included in the public portfolio update cards.</p>
+<form id="entryForm">
+<div class="field"><label for="category">CONTENT TYPE</label><select id="category"><option value="Project">Project update</option><option value="Photo">Photo highlight</option><option value="Award">Award / recognition</option><option value="Career">Career milestone</option><option value="Update">General update</option></select></div>
+<div class="field"><label for="date">DATE / PERIOD</label><input id="date" placeholder="e.g. November 2026"></div>
+<div class="field full"><label for="title">TITLE *</label><input id="title" required maxlength="120" placeholder="e.g. Fatehpur–Bhadla ±800 kV HVDC project"></div>
+<div class="field full"><label for="description">DESCRIPTION *</label><textarea id="description" required maxlength="700" placeholder="Write a concise, verified professional update."></textarea></div>
+<div class="field full"><label for="image">IMAGE PATH OR URL (OPTIONAL)</label><input id="image" placeholder="e.g. images/project-photo.jpg or https://..."></div>
+<div class="field full"><label for="link">DETAILS LINK (OPTIONAL)</label><input id="link" placeholder="https://..."></div>
+<div class="actions"><button type="submit" id="saveEntry">Add to portfolio</button><button type="button" class="secondary" id="clearForm">Clear</button><button type="button" class="secondary" id="cancelEdit" hidden>Cancel edit</button></div>
+</form><div class="status" id="status" role="status" aria-live="polite"></div>
+</div>
+<div id="entryList" hidden><h2>All portfolio entries</h2><p class="sub">Review, edit or remove entries before publishing.</p><div class="list" id="entries"></div></div>
+<div id="backupPanel" hidden><h2>Import & backup</h2><p class="sub">Restore an earlier export or start a new content set.</p><div class="field"><label for="importFile">IMPORT SITE-UPDATES.JSON</label><input id="importFile" type="file" accept=".json,application/json"></div><div class="actions"><button id="importBtn" type="button">Import JSON</button><button id="exportBtn" type="button">Export JSON</button><button id="resetBtn" class="danger" type="button">Clear all local drafts</button></div><div class="status" id="backupStatus" role="status" aria-live="polite"></div><p class="help">The export file is named <code>site-updates.json</code>. Upload it to the same folder as <code>index.html</code>. Keep a backup copy before replacing an existing file.</p></div>
+</section>
+</div>
+</main>
+<script>
+(() => {
+const KEY='msPortfolioAdminDraftsV53';
+let entries=[]; let editing=null; let kind='project';
+const $=id=>document.getElementById(id);
+const form=$('entryForm'), editor=$('editor'), listPanel=$('entryList'), backup=$('backupPanel');
+const load=()=>{try{entries=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(entries))entries=[];}catch(e){entries=[];}};
+const persist=()=>localStorage.setItem(KEY,JSON.stringify(entries));
+const say=(message)=>{$('status').textContent=message;};
+const escapeHTML=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function show(which){editor.hidden=which==='all'||which==='backup';listPanel.hidden=which!=='all';backup.hidden=which!=='backup';}
+function resetForm(){editing=null;form.reset();$('saveEntry').textContent='Add to portfolio';$('cancelEdit').hidden=true;$('formTitle').textContent='Add a '+kind+' update';}
+function render(){
+ const box=$('entries');
+ if(!entries.length){box.innerHTML='<div class="empty">No entries yet. Add your first portfolio update.</div>';return;}
+ box.innerHTML=entries.map((e,i)=>`<article class="entry"><div><small>${escapeHTML(e.category)} · ${escapeHTML(e.date||'Undated')}</small><strong>${escapeHTML(e.title)}</strong><p>${escapeHTML(e.description)}</p></div><div class="entry-actions"><button class="secondary" data-edit="${i}">Edit</button><button class="danger" data-delete="${i}">Delete</button></div></article>`).join('');
+ box.querySelectorAll('[data-edit]').forEach(b=>b.addEventListener('click',()=>edit(Number(b.dataset.edit))));
+ box.querySelectorAll('[data-delete]').forEach(b=>b.addEventListener('click',()=>{const i=Number(b.dataset.delete);if(confirm('Delete this portfolio entry?')){entries.splice(i,1);persist();render();}}));
+}
+function edit(i){const e=entries[i];editing=i;show('project');$('category').value=e.category;$('date').value=e.date||'';$('title').value=e.title;$('description').value=e.description;$('image').value=e.image||'';$('link').value=e.link||'';$('formTitle').textContent='Edit portfolio entry';$('saveEntry').textContent='Save changes';$('cancelEdit').hidden=false;window.scrollTo({top:0,behavior:'smooth'});}
+function exportJSON(){
+ const blob=new Blob([JSON.stringify({version:1,entries},null,2)],{type:'application/json'});
+ const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='site-updates.json';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+ $('backupStatus').textContent='Export ready. Upload site-updates.json beside index.html to publish.';
+}
+form.addEventListener('submit',e=>{e.preventDefault();const item={category:$('category').value,date:$('date').value.trim(),title:$('title').value.trim(),description:$('description').value.trim(),image:$('image').value.trim(),link:$('link').value.trim()};if(!item.title||!item.description)return;if(editing===null){entries.unshift(item);say('Entry added to local drafts. Export JSON to publish it.');}else{entries[editing]=item;say('Changes saved to local drafts. Export JSON to publish them.');}persist();render();resetForm();});
+$('clearForm').addEventListener('click',()=>{resetForm();say('Form cleared.');});
+$('cancelEdit').addEventListener('click',()=>{resetForm();say('Edit cancelled.');});
+document.querySelectorAll('.navtab').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('.navtab').forEach(x=>x.classList.remove('active'));btn.classList.add('active');kind=btn.dataset.kind;
+ if(kind==='all'){show('all');render();return;}if(kind==='backup'){show('backup');return;}
+ show('project');$('category').value=({project:'Project',photo:'Photo',award:'Award',career:'Career',general:'Update'})[kind]||'Project';resetForm();$('category').value=({project:'Project',photo:'Photo',award:'Award',career:'Career',general:'Update'})[kind]||'Project';$('formTitle').textContent='Add '+kind+' update';say('');
+}));
+$('exportTop').addEventListener('click',exportJSON);$('exportBtn').addEventListener('click',exportJSON);
+$('importBtn').addEventListener('click',async()=>{const file=$('importFile').files[0];if(!file){$('backupStatus').textContent='Choose a JSON file first.';return;}try{const data=JSON.parse(await file.text());if(!data||!Array.isArray(data.entries))throw new Error('Invalid format');entries=data.entries.filter(x=>x&&x.title&&x.description);persist();render();$('backupStatus').textContent='Imported '+entries.length+' entries into local drafts.';}catch(e){$('backupStatus').textContent='Could not import this file. Check that it is a valid site-updates.json.';}});
+$('resetBtn').addEventListener('click',()=>{if(confirm('Clear all local drafts from this browser?')){entries=[];persist();render();$('backupStatus').textContent='Local drafts cleared.';}});
+load();render();
+})();
+</script>
+</body></html>

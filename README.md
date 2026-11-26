@@ -46,3 +46,22 @@ Email: msingh@manoranjansingh.in
 - No unconfirmed route length, tower quantities, progress percentages or milestones have been added.
 
 Upload all ZIP contents to the website's publish directory, replacing the existing files. Keep hidden hosting configuration files if your host uses them. Purge the hosting/CDN cache once after upload.
+
+
+## V52 Premium Executive Experience
+- Added a compact floating quick-action dock for Share Profile, Print Profile and Email Enquiry.
+- Share uses the device's native share sheet where supported, with clipboard fallback on secure browsers.
+- Added accessible confirmation feedback for share fallback and responsive dock layout for mobile.
+- Added print-specific refinements so the quick-action dock and floating controls do not appear in printouts.
+- Existing V51 project visuals, ±800 kV HVDC current-project case study, awards, career timeline, search, recruiter view and contact features are retained.
+- The website does not add visitor tracking or collect visitor personal information.
+
+
+## V53 Portfolio Admin Studio
+- Open `admin.html` in your browser or visit `https://your-domain/admin.html` after upload.
+- Add Project, Photo, Award, Career or General portfolio entries.
+- Drafts are saved only in that browser's local storage.
+- Use Export Updates JSON to download `site-updates.json`.
+- Upload `site-updates.json` beside `index.html` to publish cards in the new Latest Portfolio Updates section.
+- Back up the JSON before replacing it. Import JSON to restore a previous export.
+- IMPORTANT: This is a static-site content preparation workspace, not a secure server-side CMS or authenticated private admin system. It contains no server authentication. Do not enter confidential information. Anyone who knows the admin URL can open the editor; published JSON is public.
