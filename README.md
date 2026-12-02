@@ -72,3 +72,31 @@ Upload all ZIP contents to the website's publish directory, replacing the existi
 - The Updates section now explains whether the JSON file is missing, empty or unreadable.
 - Added a direct verification step: open https://manoranjansingh.in/site-updates.json after upload and confirm the exported entries are visible.
 - Upload the exported JSON file into exactly the same directory as index.html. Do not upload the empty starter JSON over the exported file.
+
+
+## V55 – Website content cleanup and Excel-driven Project Dashboard
+- Reduced repeated portfolio content by removing overlapping Recognition Wall, Recruiter Profile duplicate and Executive Value duplicate sections. The main Awards, Recruiter Quick View and Value/Leadership content remain.
+- Added `project-dashboard.html`, a responsive executive dashboard for project progress, location status, workstreams, milestones, risks/issues and project snapshot.
+- Added `Project_Status_Dashboard_Update_Template.xlsx` (provided separately) with Project Summary, Tower Progress, Milestones, Risks & Issues and Read Me sheets.
+- Update the workbook in Excel, then upload the latest workbook through the dashboard's Excel file picker to refresh the dashboard view.
+- For public viewers to see the latest data, the dashboard page must be served the latest workbook or the user must upload it in their browser. This static version reads an uploaded workbook locally and does not silently synchronize a locally edited Excel file to the server. Automatic server-side synchronization would require a backend/API and hosting credentials.
+- SheetJS is loaded from jsDelivr; internet access is required for Excel parsing.
+- The workbook contains illustrative sample rows only. Replace them with actual verified project data before sharing.
+
+
+## V56 – Location-wise Daily & Weekly Project Monitoring
+- Revised Excel workbook: `Project_Status_Dashboard_Location_Daily_Weekly.xlsx`.
+- Sheets: Project Summary, Location Register, Daily Progress, Weekly Progress, Milestones, Risks & Issues and Read Me.
+- Dashboard includes location filter, stage-wise Foundation/Erection/Stringing progress, recent daily log, weekly plan vs actual, milestones, risks and project snapshot.
+- Upload the latest Excel workbook using the file picker on `project-dashboard.html` to refresh the dashboard in that browser.
+- This static site does not automatically synchronize local Excel edits to the server. For shared/public viewing, upload the latest workbook to hosting and select it in the dashboard. Automatic server synchronization requires a secure backend/API.
+- No actual tower locations, quantities or progress values have been assumed.
+
+
+## Project status dashboard and manual admin console (V57)
+- Open `project-dashboard.html` to view the current project activity status dated 02 December 2026.
+- Open `project-admin.html` to manually edit quantities, executed quantities, activities and reporting date.
+- The balance is calculated automatically as Contract Qty. minus Executed Qty.
+- Click **Export project-status.json** in the Admin Console.
+- Upload the exported `project-status.json` into the same hosting folder as `index.html`, replacing the existing file. Refresh the public dashboard to see the updated values.
+- The admin console is a static-site editing tool. Drafts are stored in the current browser only; exported JSON must be uploaded manually. It is not a password-protected server CMS. Do not publish confidential project data.

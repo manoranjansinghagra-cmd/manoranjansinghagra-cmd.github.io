@@ -1,0 +1,114 @@
+{
+  "project": "\u00b1800 kV HVDC Transmission Line \u2013 Fatehpur\u2013Bhadla Project",
+  "client": "Adani Energy Solutions Limited",
+  "contractor": "Karamtara Engineering Limited",
+  "reportingDate": "2026-12-02",
+  "reportingLabel": "02 December 2026",
+  "activities": [
+    {
+      "sl": "1",
+      "activity": "Route Alignment",
+      "unit": "Kms",
+      "quantity": 0.0,
+      "executed": 0.0,
+      "balance": 0.0
+    },
+    {
+      "sl": "2",
+      "activity": "Detailed Survey",
+      "unit": "KM",
+      "quantity": 10.0,
+      "executed": 11.1,
+      "balance": -1.1
+    },
+    {
+      "sl": "3",
+      "activity": "Profiling",
+      "unit": "KM",
+      "quantity": 101.5,
+      "executed": 97.84,
+      "balance": 3.66
+    },
+    {
+      "sl": "4",
+      "activity": "Check Survey",
+      "unit": "KM",
+      "quantity": 101.5,
+      "executed": 101.5,
+      "balance": 0.0
+    },
+    {
+      "sl": "5",
+      "activity": "Soil Investigation",
+      "unit": "Nos",
+      "quantity": 21,
+      "executed": 18,
+      "balance": 3
+    },
+    {
+      "sl": "6",
+      "activity": "Foundation",
+      "unit": "Nos",
+      "quantity": 237,
+      "executed": 89,
+      "balance": 148
+    },
+    {
+      "sl": "7",
+      "activity": "Earthing",
+      "unit": "Nos",
+      "quantity": 237,
+      "executed": 35,
+      "balance": 202
+    },
+    {
+      "sl": "8",
+      "activity": "Tower Erection",
+      "unit": "Nos",
+      "quantity": 237,
+      "executed": 12,
+      "balance": 225
+    },
+    {
+      "sl": "9",
+      "activity": "Stringing",
+      "unit": "Km",
+      "quantity": 101,
+      "executed": 0,
+      "balance": 101
+    },
+    {
+      "sl": "9.1",
+      "activity": "Paying Out",
+      "unit": "Km",
+      "quantity": 101,
+      "executed": 0,
+      "balance": 101
+    },
+    {
+      "sl": "9.2",
+      "activity": "Rough Sag",
+      "unit": "Km",
+      "quantity": 101,
+      "executed": 0,
+      "balance": 101
+    },
+    {
+      "sl": "9.3",
+      "activity": "Final Sag",
+      "unit": "Km",
+      "quantity": 101,
+      "executed": 0,
+      "balance": 101
+    },
+    {
+      "sl": "10",
+      "activity": "OPGW",
+      "unit": "Km",
+      "quantity": 101,
+      "executed": 0,
+      "balance": 101
+    }
+  ],
+  "updatedAt": "2026-12-02"
+}
