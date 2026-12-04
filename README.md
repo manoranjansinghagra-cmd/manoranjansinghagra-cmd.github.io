@@ -100,3 +100,7 @@ Upload all ZIP contents to the website's publish directory, replacing the existi
 - Click **Export project-status.json** in the Admin Console.
 - Upload the exported `project-status.json` into the same hosting folder as `index.html`, replacing the existing file. Refresh the public dashboard to see the updated values.
 - The admin console is a static-site editing tool. Drafts are stored in the current browser only; exported JSON must be uploaded manually. It is not a password-protected server CMS. Do not publish confidential project data.
+
+
+## V58 – Activity-wise Project Dashboard
+The public-facing project dashboard now displays only the activity-wise progress statement: contract quantity, executed quantity, balance quantity and progress percentage. Location, daily, weekly, milestone, risk and workbook panels have been removed from the dashboard view. Use `project-admin.html` to edit the activity values, export `project-status.json`, and upload that JSON file beside `project-dashboard.html` and `index.html` to publish updates.

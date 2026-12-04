@@ -1,145 +1,49 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
-<title>Project Status Dashboard | Manoranjan Singh</title>
-<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Activity-wise Project Progress | Manoranjan Singh</title>
 <style>
-:root{--bg:#071321;--panel:#0e2234;--panel2:#132d43;--line:#29475e;--gold:#d9b568;--gold2:#f4dfaa;--text:#edf3f7;--muted:#9eb1c1;--green:#67d7a0;--amber:#f2c66d;--red:#ff8585;--blue:#80b9e6}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#18354d 0,transparent 40%),var(--bg);color:var(--text);font:14px/1.5 Inter,Segoe UI,Arial,sans-serif}
-header{padding:18px clamp(16px,4vw,52px);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:16px;background:#06111de8;position:sticky;top:0;z-index:5;backdrop-filter:blur(15px)}
-.brand{font-weight:900;letter-spacing:1px}.brand span{color:var(--gold)}.actions{display:flex;gap:8px;flex-wrap:wrap}
-button,.upload{border:1px solid #9a793e;border-radius:10px;background:linear-gradient(145deg,#f2d38c,#b8893e);color:#101c27;padding:10px 14px;font-weight:900;font-size:12px;cursor:pointer}
-button.secondary{background:#10283b;border-color:var(--line);color:var(--gold2)}
-main{max-width:1440px;margin:auto;padding:28px clamp(14px,3vw,38px) 70px}
-.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:22px;margin-bottom:22px}.eyebrow{color:var(--gold);font-size:10px;letter-spacing:2px;font-weight:900}.hero h1{font-size:clamp(25px,4vw,38px);margin:6px 0}.hero p{color:var(--muted);margin:0;max-width:700px}
-.project-meta{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 24px}.chip{border:1px solid #34546c;border-radius:30px;padding:6px 10px;color:#d9e5ed;font-size:11px;background:#0c2031}
-.uploadbox{border:1px dashed #8d713f;background:#d6ad550b;border-radius:15px;padding:16px;min-width:280px}.uploadbox strong{display:block;color:var(--gold2);margin-bottom:5px}.uploadbox small{display:block;color:var(--muted);font-size:11px;margin-top:7px}
-input[type=file]{width:100%;color:var(--muted);font-size:11px}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.kpi{background:linear-gradient(145deg,#122b40,#0b1b2a);border:1px solid var(--line);border-radius:16px;padding:17px;min-height:112px;box-shadow:0 12px 30px #0002}.kpi small{color:var(--muted);font-size:10px;letter-spacing:1px;font-weight:800}.kpi strong{display:block;font-size:30px;margin:7px 0 0;color:var(--gold2)}.kpi span{color:var(--muted);font-size:10px}
-.content{display:grid;grid-template-columns:1.2fr .8fr;gap:14px;margin-top:15px}.panel{background:linear-gradient(145deg,#10273a,#0b1c2a);border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0}.panel h2{font-size:16px;margin:0 0 4px}.panel .hint{font-size:11px;color:var(--muted);margin:0 0 15px}
-.progress-row{display:grid;grid-template-columns:125px 1fr 45px;gap:10px;align-items:center;margin:14px 0;font-size:12px}.bar{height:9px;background:#20394d;border-radius:20px;overflow:hidden}.bar i{height:100%;display:block;background:linear-gradient(90deg,#a77d37,#f2d58e);border-radius:20px}
-.status-list{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.status-tile{border:1px solid var(--line);border-radius:12px;padding:12px;background:#0b1b29}.status-tile strong{display:block;font-size:22px}.status-tile span{color:var(--muted);font-size:10px}
-.table-wrap{overflow:auto;max-height:450px;border:1px solid var(--line);border-radius:11px}table{width:100%;border-collapse:collapse;min-width:720px;font-size:11px}th{position:sticky;top:0;background:#19354b;color:var(--gold2);text-align:left;padding:10px}td{padding:9px 10px;border-top:1px solid #20384b;color:#dce6ed}tr:nth-child(even) td{background:#ffffff06}
-.pill{display:inline-block;border-radius:30px;padding:4px 8px;font-size:10px;font-weight:800;background:#24384a;color:#dbe8f1}.pill.completed,.pill.on-track{background:#123d32;color:#9af0c6}.pill.at-risk,.pill.in-progress{background:#493b20;color:#ffe0a0}.pill.delayed,.pill.on-hold{background:#4b252d;color:#ffb7bd}
-.empty{padding:24px;text-align:center;color:var(--muted);border:1px dashed #35516a;border-radius:12px}.footer-note{color:var(--muted);font-size:10px;margin-top:16px}
-@media(max-width:950px){.grid{grid-template-columns:repeat(2,1fr)}.content{grid-template-columns:1fr}.hero{align-items:flex-start;flex-direction:column}.uploadbox{width:100%}}
-@media(max-width:520px){.grid{grid-template-columns:1fr 1fr}.kpi strong{font-size:24px}.progress-row{grid-template-columns:95px 1fr 38px;font-size:10px}header{align-items:flex-start;flex-direction:column}.actions{width:100%}}
-</style></head>
-<body>
-<header><div class="brand">MS <span>·</span> PROJECT CONTROL CENTRE</div><div class="actions"><button class="secondary" onclick="location.href='./index.html'">← Main Website</button><button class="secondary" onclick="location.href='./project-admin.html'">Admin Console</button><button id="downloadReport" class="secondary">Download Summary</button></div></header>
+:root{--bg:#071321;--panel:#10273a;--line:#29475e;--gold:#d9b568;--gold2:#f4dfaa;--text:#edf3f7;--muted:#9eb1c1;--green:#77d9a8;--amber:#f2c66d;--blue:#8bc4f0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#18354d 0,transparent 42%),var(--bg);color:var(--text);font:14px/1.5 Inter,Segoe UI,Arial,sans-serif}
+header{padding:18px clamp(16px,4vw,54px);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;background:#06111de8;position:sticky;top:0;z-index:5;backdrop-filter:blur(14px)}
+.brand{font-weight:900;letter-spacing:1.3px}.brand span{color:var(--gold)}.actions{display:flex;gap:9px;flex-wrap:wrap}
+button,a.btn{border:1px solid #9a793e;border-radius:9px;background:linear-gradient(145deg,#f2d38c,#b8893e);color:#101c27;padding:10px 14px;font-weight:900;font-size:12px;cursor:pointer;text-decoration:none}button.secondary,a.secondary{background:#10283b;border-color:var(--line);color:var(--gold2)}
+main{max-width:1320px;margin:auto;padding:34px clamp(14px,3vw,40px) 70px}.eyebrow{color:var(--gold);font-size:10px;letter-spacing:2px;font-weight:900}.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:22px}.hero h1{font-size:clamp(27px,4vw,40px);line-height:1.1;margin:8px 0}.hero p{color:var(--muted);margin:0;max-width:780px}.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.chip{border:1px solid #34546c;border-radius:30px;padding:6px 11px;color:#d9e5ed;font-size:11px;background:#0c2031}
+.report{background:linear-gradient(145deg,#10273a,#0b1c2a);border:1px solid var(--line);border-radius:17px;overflow:hidden;box-shadow:0 18px 44px #0003}.report-head{padding:19px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.report-head h2{font-size:17px;margin:0 0 3px}.muted{color:var(--muted);font-size:11px}.date{color:var(--gold2);font-size:12px;font-weight:800}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:820px}th{background:#19354b;color:var(--gold2);text-align:left;padding:13px 14px;font-size:10px;letter-spacing:.7px;text-transform:uppercase;white-space:nowrap}td{padding:13px 14px;border-top:1px solid #20384b;color:#dce6ed;font-size:12px;vertical-align:middle}tbody tr:hover{background:#ffffff07}.sl{color:var(--gold);font-weight:800}.activity{font-weight:800;color:#f2f6f8}.num{font-variant-numeric:tabular-nums;white-space:nowrap}.negative{color:var(--green)}.balance{color:#c8d6df}.progress-cell{min-width:210px}.progress-meta{display:flex;justify-content:space-between;gap:10px;font-size:11px;margin-bottom:7px}.progress-meta strong{color:var(--gold2)}.bar{height:8px;background:#20394d;border-radius:20px;overflow:hidden}.bar i{height:100%;display:block;background:linear-gradient(90deg,#a77d37,#f2d58e);border-radius:20px}.bar.over i{background:linear-gradient(90deg,#258b67,#82e0b3)}.na{color:var(--muted);font-size:11px}.foot{padding:14px 20px;border-top:1px solid var(--line);color:var(--muted);font-size:10px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.empty{padding:32px;text-align:center;color:var(--muted)}.note{margin-top:15px;color:var(--muted);font-size:11px}
+@media(max-width:650px){header{align-items:flex-start;flex-direction:column}.actions{width:100%}.report-head{align-items:flex-start;flex-direction:column}}
+</style></head><body>
+<header><div class="brand">MS <span>·</span> PROJECT CONTROL CENTRE</div><div class="actions"><a class="btn secondary" href="./index.html">← Main Website</a><a class="btn" href="./project-admin.html">✎ Admin Console</a><button class="secondary" id="downloadCsv">Download Progress CSV</button></div></header>
 <main>
-<div class="hero"><div><div class="eyebrow">EXECUTION MONITORING · LIVE WORKBOOK VIEW</div><h1>Project Status Dashboard</h1><p>Professional project monitoring for progress, tower locations, milestones and key risks. Upload the latest Excel workbook to refresh every dashboard panel.</p>
-<div class="project-meta"><span class="chip">±800 kV HVDC</span><span class="chip">Fatehpur–Bhadla Project</span><span class="chip">Adani Energy Solutions Limited</span><span class="chip">Karamtara Engineering Limited</span></div></div>
-<div class="uploadbox"><strong>↥ Update dashboard from Excel</strong><input type="file" id="excelFile" accept=".xlsx,.xls"><small>Upload the completed Project_Status_Dashboard_Update_Template.xlsx. The dashboard reads the workbook in this browser; upload the revised workbook to hosting if you want visitors to see the latest version.</small></div></div>
-
-<section class="panel" id="dailyStatusPanel" style="margin:0 0 18px;border-color:#8d713f">
- <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><div><div class="eyebrow">SITE PROGRESS · REPORTING DATE <span id="statusDate">02 DEC 2026</span></div><h2 style="font-size:20px;margin:5px 0">Current Project Status</h2><p class="hint" style="margin:0">±800 kV HVDC · Fatehpur–Bhadla · Karamtara Engineering Limited</p></div><button class="secondary" onclick="location.href='./project-admin.html'">✎ Update via Admin Console</button></div>
- <div class="grid" style="margin-top:15px">
-  <div class="kpi"><small>FOUNDATION</small><strong id="foundationKpi">—</strong><span id="foundationSub">Executed / total</span></div>
-  <div class="kpi"><small>EARTHING</small><strong id="earthingKpi">—</strong><span id="earthingSub">Executed / total</span></div>
-  <div class="kpi"><small>TOWER ERECTION</small><strong id="erectionKpi">—</strong><span id="erectionSub">Executed / total</span></div>
-  <div class="kpi"><small>DETAILED SURVEY</small><strong id="surveyKpi">—</strong><span id="surveySub">Executed / total</span></div>
- </div>
- <div style="margin-top:16px"><div class="table-wrap"><table style="min-width:650px"><thead><tr><th>Sl.No.</th><th>Activity</th><th>Unit</th><th>Qty.</th><th>Executed as on date</th><th>Balance</th><th>Progress</th></tr></thead><tbody id="activityStatusRows"><tr><td colspan="7">Loading project-status.json…</td></tr></tbody></table></div></div>
- <div class="footer-note" id="statusUpdated">Data source: project-status.json</div>
-</section>
-<div class="project-meta"><label for="locationFilter" style="color:#f4dfaa;font-size:11px">LOCATION FILTER</label><select id="locationFilter" style="background:#10283b;color:#edf3f7;border:1px solid #34546c;border-radius:9px;padding:8px;min-width:190px"><option value="">All locations</option></select></div>
-<div class="grid">
-<div class="kpi"><small>OVERALL PROGRESS</small><strong id="overall">—</strong><span id="planVariance">Upload workbook to view progress</span></div>
-<div class="kpi"><small>TOWER LOCATIONS</small><strong id="locations">—</strong><span>Records in Tower Progress sheet</span></div>
-<div class="kpi"><small>COMPLETED LOCATIONS</small><strong id="completed">—</strong><span>Overall status marked Completed</span></div>
-<div class="kpi"><small>OPEN RISKS / ISSUES</small><strong id="risks">—</strong><span>Not marked Closed / Resolved</span></div>
-</div>
-<div class="content">
-<section class="panel"><h2>Workstream progress</h2><p class="hint">Average progress from the Tower Progress worksheet.</p><div id="workstreams" class="empty">Upload your Excel workbook to load workstream progress.</div></section>
-<section class="panel"><h2>Execution status</h2><p class="hint">Location status distribution.</p><div id="statusTiles" class="empty">Awaiting Excel data.</div></section>
-</div>
-<div class="content">
-<section class="panel"><h2>Tower-wise progress</h2><p class="hint">Location-level status, progress and remarks.</p><div id="towerTable" class="empty">No tower records loaded.</div></section>
-<section class="panel"><h2>Upcoming milestones</h2><p class="hint">Milestone plan and forecast from the workbook.</p><div id="milestoneTable" class="empty">No milestones loaded.</div></section>
-</div>
-<div class="content"><section class="panel"><h2>Risks & issues register</h2><p class="hint">Open constraints requiring ownership and closure.</p><div id="riskTable" class="empty">No risks or issues loaded.</div></section><section class="panel"><h2>Project snapshot</h2><p class="hint">Summary values from Project Summary worksheet.</p><div id="snapshot" class="empty">Upload workbook to view project information.</div></section></div>
-<div class="content">
-<section class="panel"><h2>Location-wise execution register</h2><p class="hint">Filter by location to review stage-wise progress and completion forecast.</p><div id="locationTable" class="empty">Upload the revised workbook to load location records.</div></section>
-<section class="panel"><h2>Daily progress log</h2><p class="hint">Recent daily achievements by location, gang and activity.</p><div id="dailyTable" class="empty">No daily progress records loaded.</div></section>
-</div>
-<div class="content">
-<section class="panel"><h2>Weekly progress review</h2><p class="hint">Weekly plan versus actual achievement, variance and next-week priorities.</p><div id="weeklyTable" class="empty">No weekly progress records loaded.</div></section>
-<section class="panel"><h2>Location performance snapshot</h2><p class="hint">Selected location summary from the Location Register.</p><div id="locationSnapshot" class="empty">Select a location after uploading the workbook.</div></section>
-</div>
-<div class="footer-note">Data is read from the uploaded Excel file in your browser. No workbook is transmitted to a server by this page. Use verified site records and protect confidential project information before publishing.</div>
+ <section class="hero"><div><div class="eyebrow">EXECUTION MONITORING · ACTIVITY-WISE VIEW</div><h1>Project Progress Dashboard</h1><p>Activity-wise execution status for the ±800 kV HVDC Transmission Line under the Fatehpur–Bhadla Project. All progress figures are based on the latest published project status.</p><div class="chips"><span class="chip">±800 kV HVDC</span><span class="chip">Fatehpur–Bhadla Project</span><span class="chip">Adani Energy Solutions Limited</span><span class="chip">Karamtara Engineering Limited</span></div></div></section>
+ <section class="report"><div class="report-head"><div><h2>Activity-wise Progress Statement</h2><div class="muted">Contract quantity · Executed quantity · Balance · Progress achieved</div></div><div class="date">REPORTING DATE: <span id="reportDate">—</span></div></div>
+ <div class="table-wrap"><table><thead><tr><th>Sl. No.</th><th>Activity</th><th>Unit</th><th>Contract Qty.</th><th>Executed Qty.</th><th>Balance Qty.</th><th style="min-width:230px">Progress Achieved</th></tr></thead><tbody id="rows"><tr><td colspan="7" class="empty">Loading activity progress…</td></tr></tbody></table></div>
+ <div class="foot"><span id="updated">Source: project-status.json</span><span>Progress = Executed Qty. ÷ Contract Qty. · Values are not rounded in source data</span></div></section>
+ <p class="note">To update this dashboard, open Admin Console, edit the activity quantities, export <b>project-status.json</b>, and upload it to the same hosting folder as this page. Refresh this dashboard after publishing.</p>
 </main>
 <script>
-
-async function loadProjectStatus(){
- const fmt=n=>Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:2});
- try{
-  const res=await fetch('./project-status.json?v='+Date.now(),{cache:'no-store'});if(!res.ok)throw new Error('status file not found');
-  const d=await res.json(),a=d.activities||[];
-  const by=n=>a.find(x=>String(x.activity).toLowerCase()===n.toLowerCase())||{quantity:0,executed:0};
-  const pct=x=>Number(x.quantity)>0?Math.max(0,Number(x.executed||0)/Number(x.quantity)*100):0;
-  [['Foundation','foundationKpi','foundationSub'],['Earthing','earthingKpi','earthingSub'],['Tower Erection','erectionKpi','erectionSub'],['Detailed Survey','surveyKpi','surveySub']].forEach(([n,k,sub])=>{let x=by(n);$(k).textContent=pct(x).toFixed(1)+'%';$(sub).textContent=fmt(x.executed)+' / '+fmt(x.quantity)+' '+(x.unit||'');});
-  $('statusDate').textContent=(d.reportingLabel||d.reportingDate||'').toUpperCase();
-  $('activityStatusRows').innerHTML=a.map(x=>{let p=Number(x.quantity)>0?Math.max(0,Math.min(100,Number(x.executed||0)/Number(x.quantity)*100)):0;let b=Number(x.quantity||0)-Number(x.executed||0);return `<tr><td>${safe(x.sl)}</td><td><b>${safe(x.activity)}</b></td><td>${safe(x.unit)}</td><td>${fmt(x.quantity)}</td><td>${fmt(x.executed)}</td><td style="color:${b<0?'#9af0c6':'#dce6ed'}">${fmt(b)}</td><td><span class="pill ${p>=100?'completed':'in-progress'}">${p.toFixed(1)}%</span></td></tr>`}).join('');
-  $('statusUpdated').textContent='Last update: '+(d.updatedAt||d.reportingDate||'')+' · To change values, open Admin Console, export project-status.json and replace the hosted file.';
- }catch(e){$('activityStatusRows').innerHTML='<tr><td colspan="7">Project status file could not be loaded. Upload project-status.json beside project-dashboard.html.</td></tr>';}
-}
-
-loadProjectStatus();
-let workbookData={};
+let projectData=null;
 const $=id=>document.getElementById(id);
-const safe=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const pct=v=>{let n=Number(v);if(!Number.isFinite(n))return 0;return Math.max(0,Math.min(100,n<=1?n*100:n));};
-const rows=(sheet)=>workbookData[sheet]||[];
-const get=(obj,...keys)=>{for(const k of keys){if(obj[k]!==undefined&&obj[k]!==null&&obj[k]!=='')return obj[k];}return '';};
-function table(items,cols){if(!items.length)return '<div class="empty">No records in this worksheet.</div>';return '<div class="table-wrap"><table><thead><tr>'+cols.map(c=>'<th>'+safe(c[1])+'</th>').join('')+'</tr></thead><tbody>'+items.map(row=>'<tr>'+cols.map(c=>{let v=get(row,c[0]);if(c[2]==='status')return '<td><span class="pill '+String(v).toLowerCase().replace(/[^a-z]+/g,'-')+'">'+safe(v||'—')+'</span></td>';if(c[2]==='pct')return '<td>'+pct(v).toFixed(0)+'%</td>';return '<td>'+safe(v||'—')+'</td>';}).join('')+'</tr>').join('')+'</tbody></table></div>';}
-function render(){
- const summary=rows('Project Summary')[0]||{};
- const allLocs=rows('Location Register').filter(r=>r['Location No']);
- const daily=rows('Daily Progress').filter(r=>r.Date&&r['Location No']);
- const weekly=rows('Weekly Progress').filter(r=>r['Location No']&&(r['Week Start']||r['Week End']));
- const milestones=rows('Milestones').filter(r=>r.Milestone);
- const risks=rows('Risks & Issues').filter(r=>r['Risk / Issue']);
- const selected=$('locationFilter').value;
- const locs=selected?allLocs.filter(r=>String(r['Location No'])===selected):allLocs;
- const dailyRows=selected?daily.filter(r=>String(r['Location No'])===selected):daily;
- const weeklyRows=selected?weekly.filter(r=>String(r['Location No'])===selected):weekly;
- const riskRows=selected?risks.filter(r=>String(r['Location No'])===selected||!r['Location No']):risks;
- const avg=key=>locs.length?locs.reduce((a,r)=>a+pct(r[key]),0)/locs.length:0;
- const overall=summary['Overall Physical Progress %']!==''?pct(summary['Overall Physical Progress %']):avg('Foundation Progress %');
- const planned=pct(summary['Planned Physical Progress %']);
- $('overall').textContent=summary['Overall Physical Progress %']===''?(locs.length?overall.toFixed(1)+'%':'—'):overall.toFixed(1)+'%';
- $('planVariance').textContent=summary['Planned Physical Progress %']===''?'Update planned progress in Project Summary':(overall-planned>=0?'+':'')+(overall-planned).toFixed(1)+'% vs plan';
- $('locations').textContent=locs.length;
- $('completed').textContent=locs.filter(r=>String(r['Overall Status']).toLowerCase()==='completed').length;
- $('risks').textContent=riskRows.filter(r=>!['closed','resolved','completed'].includes(String(r.Status).toLowerCase())).length;
- const select=$('locationFilter'), current=select.value;
- select.innerHTML=['<option value="">All locations</option>',...allLocs.map(r=>`<option value="${safe(r['Location No'])}">${safe(r['Location No'])}</option>`)].join('');select.value=current;
- const streams=[['Foundation','Foundation Progress %'],['Erection','Erection Progress %'],['Stringing','Stringing Progress %']];
- $('workstreams').innerHTML=locs.length?streams.map(([name,key])=>{let n=locs.reduce((a,r)=>a+pct(r[key]),0)/locs.length;return `<div class="progress-row"><b>${name}</b><div class="bar"><i style="width:${n}%"></i></div><strong>${n.toFixed(0)}%</strong></div>`}).join(''):'<div class="empty">Enter location records in Location Register.</div>';
- const statuses={};locs.forEach(r=>{let k=String(r['Overall Status']||'Not Set');statuses[k]=(statuses[k]||0)+1});
- $('statusTiles').innerHTML=Object.keys(statuses).length?'<div class="status-list">'+Object.entries(statuses).map(([k,v])=>`<div class="status-tile"><strong>${v}</strong><span>${safe(k)}</span></div>`).join('')+'</div>':'<div class="empty">No location status data.</div>';
- $('towerTable').innerHTML=table(locs,[['Location No','Location'],['Tower Type','Tower'],['Overall Status','Status','status'],['Remarks','Remarks']]);
- $('milestoneTable').innerHTML=table(milestones,[['Milestone','Milestone'],['Forecast Date','Forecast'],['Status','Status','status'],['Owner','Owner']]);
- $('riskTable').innerHTML=table(riskRows,[['ID','ID'],['Location No','Location'],['Risk / Issue','Issue'],['Priority','Priority'],['Owner','Owner'],['Target Closure','Closure'],['Status','Status','status']]);
- const fields=[['Project Name','Project'],['Client','Client'],['Contractor','Contractor'],['Project Location','Location'],['Reporting Date','Reporting Date'],['Overall Status','Overall Status'],['Key Highlights','Highlights'],['Major Constraints / Support Required','Constraints'],['Next 7-Day Focus','Next 7-Day Focus']];
- $('snapshot').innerHTML='<div class="status-list">'+fields.map(([k,label])=>`<div class="status-tile"><span>${label}</span><strong style="font-size:13px;margin-top:5px">${safe(summary[k]||'—')}</strong></div>`).join('')+'</div>';
- $('locationTable').innerHTML=table(locs,[['Location No','Location'],['Section / Package','Section'],['Tower Type','Tower'],['Foundation Progress %','Foundation %','pct'],['Erection Progress %','Erection %','pct'],['Stringing Progress %','Stringing %','pct'],['Overall Status','Status','status'],['Forecast Completion','Forecast']]);
- $('dailyTable').innerHTML=table(dailyRows.slice(-30).reverse(),[['Date','Date'],['Location No','Location'],['Gang / Team','Gang'],['Activity','Activity'],['Planned Qty','Plan'],['Actual Qty','Actual'],['UOM','UOM'],['Daily Achievement %','Achievement','pct']]);
- $('weeklyTable').innerHTML=table(weeklyRows.slice(-30).reverse(),[['Week Start','Week Start'],['Week End','Week End'],['Location No','Location'],['Gang / Team','Gang'],['Activity','Activity'],['Weekly Plan Qty','Plan'],['Weekly Actual Qty','Actual'],['Variance Qty','Variance'],['Achievement %','Achievement','pct'],['Next Week Plan','Next Week Plan']]);
- const one=allLocs.find(r=>String(r['Location No'])===selected);
- $('locationSnapshot').innerHTML=one?'<div class="status-list">'+[['Tower Type',one['Tower Type']],['Foundation',pct(one['Foundation Progress %']).toFixed(0)+'%'],['Erection',pct(one['Erection Progress %']).toFixed(0)+'%'],['Stringing',pct(one['Stringing Progress %']).toFixed(0)+'%'],['Overall Status',one['Overall Status']],['Supervisor',one['Responsible Supervisor']],['Forecast',one['Forecast Completion']]].map(([k,v])=>`<div class="status-tile"><span>${safe(k)}</span><strong style="font-size:13px;margin-top:5px">${safe(v||'—')}</strong></div>`).join('')+'</div>':'<div class="empty">Choose a location from the filter to view its stage-wise snapshot.</div>';
+const fmt=n=>Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:2});
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+async function load(){
+ try{
+  const response=await fetch('./project-status.json?v='+Date.now(),{cache:'no-store'});
+  if(!response.ok)throw new Error('Unable to load project-status.json');
+  projectData=await response.json();
+  $('reportDate').textContent=projectData.reportingLabel||projectData.reportingDate||'Not specified';
+  const list=projectData.activities||[];
+  $('rows').innerHTML=list.map(a=>{
+   const q=Number(a.quantity||0),x=Number(a.executed||0),b=q-x,p=q>0?x/q*100:null;
+   const bar=p===null?0:Math.max(0,Math.min(100,p));
+   const pct=p===null?'<span class="na">N/A</span>':`<div class="progress-meta"><strong>${p.toFixed(1)}%</strong><span class="muted">${fmt(x)} of ${fmt(q)}</span></div><div class="bar ${p>100?'over':''}"><i style="width:${bar}%"></i></div>`;
+   return `<tr><td class="sl">${esc(a.sl)}</td><td class="activity">${esc(a.activity)}</td><td>${esc(a.unit)}</td><td class="num">${fmt(q)}</td><td class="num">${fmt(x)}</td><td class="num ${b<0?'negative':'balance'}">${fmt(b)}</td><td class="progress-cell">${pct}</td></tr>`;
+  }).join('')||'<tr><td colspan="7" class="empty">No activities found in project status file.</td></tr>';
+  $('updated').textContent='Last published update: '+(projectData.updatedAt||projectData.reportingDate||'—')+' · Data source: project-status.json';
+ }catch(e){$('rows').innerHTML='<tr><td colspan="7" class="empty">Project status file could not be loaded. Please upload project-status.json beside project-dashboard.html.</td></tr>';$('updated').textContent=e.message;}
 }
-$('locationFilter').addEventListener('change',render);
-$('excelFile').addEventListener('change',async e=>{
- const f=e.target.files[0];if(!f)return;
- if(!window.XLSX){alert('Excel reader library could not load. Please check internet access and refresh the page.');return;}
- try{const buf=await f.arrayBuffer();const wb=XLSX.read(buf,{type:'array',cellDates:true});workbookData={};
- wb.SheetNames.forEach(name=>{workbookData[name]=XLSX.utils.sheet_to_json(wb.Sheets[name],{defval:'',raw:false});});
- render();
- }catch(err){alert('Could not read this workbook. Please use the supplied Excel template and keep the worksheet names unchanged.');}
-});
-$('downloadReport').addEventListener('click',()=>{
- const s=rows('Project Summary')[0]||{};const data=[['PROJECT STATUS SUMMARY'],['Project',s['Project Name']||''],['Reporting Date',s['Reporting Date']||''],['Overall Status',s['Overall Status']||''],['Overall Progress',s['Overall Progress %']||''],['Planned Progress',s['Planned Progress %']||''],['Tower Locations',rows('Tower Progress').length],['Open Risks',rows('Risks & Issues').length]];
- const csv=data.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');const blob=new Blob([csv],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Project_Status_Summary.csv';a.click();URL.revokeObjectURL(a.href);
-});
+$('downloadCsv').onclick=()=>{
+ if(!projectData||!projectData.activities)return;
+ const lines=[['Sl.No.','Activity','Unit','Contract Qty.','Executed Qty.','Balance','Progress %'],...projectData.activities.map(a=>{let q=Number(a.quantity||0),x=Number(a.executed||0);return [a.sl,a.activity,a.unit,q,x,q-x,q>0?(x/q*100).toFixed(2):'N/A'];})];
+ const csv=lines.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');
+ const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Activity_Wise_Project_Progress.csv';a.click();URL.revokeObjectURL(url);
+};
+load();
 </script></body></html>
