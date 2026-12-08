@@ -1,21 +1,21 @@
-# Manoranjan Singh — Executive Portfolio (V59)
+# Manoranjan Singh — V60 Cinematic Executive Portfolio
 
-This release is a professional personal portfolio website only.
+A premium, responsive executive portfolio with a cinematic power-transmission visual identity.
 
 ## Publish
 1. Extract the ZIP.
-2. Upload all files and folders inside this package to your website hosting `public_html` directory.
-3. Keep the image and manifest files in the same directory as `index.html`.
-4. Open `https://manoranjansingh.in/` and hard-refresh the browser once.
+2. Upload every file and folder inside this package to your hosting `public_html` directory.
+3. Keep all image assets beside `index.html`.
+4. Open the website and hard-refresh once to clear cached styles.
 
-## Included
-- Responsive executive portfolio
-- Professional profile, project experience, technical expertise, career journey and recognition
-- Contact and LinkedIn links
-- Tower-only visual identity and ±800 kV HVDC project imagery
+## Cinematic enhancements
+- Dramatic ±800 kV HVDC hero background
+- Slow image reveal and subtle light-sweep effect
+- Deep navy overlays with restrained gold lighting
+- Frosted-glass content panels and refined hover motion
+- Responsive mobile treatment and reduced-motion accessibility support
 
-## Not included
-- Project dashboard
-- Admin console
-- Project status data or Excel dashboard templates
-- Private resume file
+## Portfolio contents
+Professional profile, career experience, project exposure, technical expertise, recognition and contact details.
+
+No project dashboard, admin console, Excel dashboard, or private resume is included.
