@@ -1,6 +1,6 @@
 # Manoranjan Singh — V60 Cinematic Executive Portfolio
 
-A premium, responsive executive portfolio with a cinematic power-transmission visual identity.
+Premium responsive executive portfolio with a dedicated cinematic ±800 kV HVDC hero visual.
 
 ## Publish
 1. Extract the ZIP.
@@ -9,8 +9,9 @@ A premium, responsive executive portfolio with a cinematic power-transmission vi
 4. Open the website and hard-refresh once to clear cached styles.
 
 ## Cinematic enhancements
-- Dramatic ±800 kV HVDC hero background
-- Slow image reveal and subtle light-sweep effect
+- Custom-generated ±800 kV HVDC transmission-line hero image
+- Dramatic sunset, illuminated lattice towers and deep-blue cinematic sky
+- Smooth image reveal and subtle light-sweep effect
 - Deep navy overlays with restrained gold lighting
 - Frosted-glass content panels and refined hover motion
 - Responsive mobile treatment and reduced-motion accessibility support
