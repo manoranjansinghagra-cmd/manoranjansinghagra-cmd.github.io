@@ -2,9 +2,12 @@ BEGIN:VCARD
 VERSION:3.0
 N:Singh;Manoranjan;;;
 FN:Manoranjan Singh
-TITLE:Power Transmission & EPC Project Leader
-TEL;TYPE=CELL,VOICE:+919456044444
-TEL;TYPE=CELL,VOICE:+919430372377
-EMAIL;TYPE=INTERNET:msingh@manoranjansingh.in
+ORG:Karamtara Engineering Limited
+TITLE:Deputy General Manager - Projects (Execution)
+TEL;TYPE=CELL:+919456044444
+TEL;TYPE=CELL:+919430372377
+EMAIL;TYPE=WORK:msingh@manoranjansingh.in
 URL:https://manoranjansingh.in/
+URL:https://www.linkedin.com/in/manoranjan-singh-99737855
+NOTE:Power Transmission | 765 kV AC | ±800 kV HVDC | TBCB | EPC
 END:VCARD

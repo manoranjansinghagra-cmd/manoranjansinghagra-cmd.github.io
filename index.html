@@ -468,8 +468,35 @@ footer{border-top:1px solid rgba(229,196,119,.18)}
 @media print{.v61-progress,.v61-top{display:none!important}.v61-reveal{opacity:1;transform:none}}
 </style>
 
+
+<style id="v62-multipage-premium">
+.v62-page-note{display:flex;align-items:center;gap:10px;padding:16px 0;color:var(--muted);font-size:12px}
+.v62-page-note:before{content:"";width:28px;height:1px;background:var(--gold)}
+body[data-page="home"] .v62-page-note{display:none}
+body[data-page="home"] main section:not(#home){display:block}
+body[data-page="profile"] main section:not(#about):not(#expertise):not(#command-center):not(#leadership-dna):not(#value):not(#recruiter):not(#executive-command):not(#executive-edge){display:none!important}
+body[data-page="projects"] main section:not(#projects):not(#case-studies):not(#portfolio-impact):not(#project-experience-lab):not(#execution-framework):not(#technical-matrix){display:none!important}
+body[data-page="career"] main section:not(#career):not(#journey):not(#awards):not(#recognition):not(#executive-proof){display:none!important}
+body[data-page="contact"] main section:not(#contact):not(#signature){display:none!important}
+body:not([data-page="home"]) .executive-strip{display:none}
+body:not([data-page="home"]) main{padding-top:42px}
+body:not([data-page="home"]) main section:first-of-type{padding-top:48px}
+body[data-page="profile"] #about,body[data-page="projects"] #projects,body[data-page="career"] #career,body[data-page="contact"] #contact{display:block!important}
+body[data-page="profile"] #about .head,body[data-page="projects"] #projects .head,body[data-page="career"] #career .head,body[data-page="contact"] #contact .head{margin-bottom:34px}
+.nav .links a[data-page-link].active{color:var(--gold2)!important}
+.v62-enquiry-card h3{margin:8px 0}
+.v62-contact-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
+.v62-contact-form label{display:grid;gap:7px;color:var(--muted);font-size:12px}
+.v62-contact-form input,.v62-contact-form textarea{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.035);color:var(--text);font:inherit}
+.v62-contact-form label:nth-child(4){grid-column:1/-1}
+.v62-contact-form button,.v62-contact-form small{grid-column:1/-1}
+.v62-contact-form small{color:var(--muted);line-height:1.6}
+.v62-language-hi{font-family:inherit}
+@media(max-width:650px){.v62-contact-form{grid-template-columns:1fr}.v62-contact-form label:nth-child(4){grid-column:auto}}
+</style>
+
 </head>
-<body>
+<body data-page="home">
 <div id="v45-progress" aria-hidden="true"></div><button id="v45-top" type="button" aria-label="Back to top" title="Back to top">↑</button>
 
 <div id="festivalWish2026" class="festival-wish" role="status" aria-live="polite" hidden>
@@ -484,7 +511,7 @@ footer{border-top:1px solid rgba(229,196,119,.18)}
 </div>
 <a class="skip-link" href="#home">Skip to main content</a>
 <div class="dussehra" id="dussehra"><div class="dussehra-glow"></div><span>🏹</span><strong>Happy Dussehra</strong><small>Victory of good over evil • Peace, prosperity & success</small><span>🪔</span><button id="closeDussehra" aria-label="Close">×</button></div>
-<header class="nav"><div class="container navin"><a class="logo" href="#home" aria-label="Manoranjan Singh home"><img class="logo-mark" loading="lazy" decoding="async" src="./manoranjan-singh-logo.png?v=50" alt="Manoranjan Singh Power Transmission logo"><span>Manoranjan Singh<small>DGM & Above · Power Transmission · TBCB · EPC</small></span></a><button class="menu" id="menu">☰</button><nav class="links" id="links"><a href="#home">Home</a><a href="#about">Profile</a><a href="#projects">Projects</a><a href="#awards">Awards</a><a href="#executive-command">Executive</a><a href="#career">Career</a><a href="#recruiter">Recruiter</a><a href="#contact">Contact</a></nav><div class="nav-actions"><button class="icon recruiter-toggle" id="recruiterToggle" type="button" title="Open recruiter view">Recruiter View</button><button class="icon" id="siteRefresh" type="button" title="Load the latest website version">↻ Refresh</button><button class="icon" id="theme" type="button">☼ / ☾</button><button class="icon" id="motionToggle" type="button" title="Pause background motion">Pause Motion</button></div></div></header>
+<header class="nav"><div class="container navin"><a class="logo" href="#home" aria-label="Manoranjan Singh home"><img class="logo-mark" loading="lazy" decoding="async" src="./manoranjan-singh-logo.png?v=50" alt="Manoranjan Singh Power Transmission logo"><span>Manoranjan Singh<small>DGM & Above · Power Transmission · TBCB · EPC</small></span></a><button class="menu" id="menu">☰</button><nav class="links" id="links"><a href="index.html" data-page-link="home">Home</a><a href="profile.html" data-page-link="profile">Profile</a><a href="projects.html" data-page-link="projects">Projects</a><a href="career.html" data-page-link="career">Career & Awards</a><a href="contact.html" data-page-link="contact">Contact</a></nav><div class="nav-actions"><button class="icon recruiter-toggle" id="recruiterToggle" type="button" title="Open recruiter view">Recruiter View</button><button class="icon" id="siteRefresh" type="button" title="Load the latest website version">↻ Refresh</button><button class="icon" id="theme" type="button">☼ / ☾</button><button class="icon" id="motionToggle" type="button" title="Pause background motion">Pause Motion</button><button class="icon" id="languageToggle" type="button" aria-label="Switch language">हिंदी</button></div></div></header>
 
 <main>
 <div class="executive-strip" role="status" aria-label="Executive profile summary"><div class="container executive-strip-inner"><span><b>29+ Years</b> Leadership</span><span><b>25+ Lines</b> Energized</span><span><b>Rs. 3,500 Cr+</b> Project Portfolio</span><span><b>765 kV / ±800 kV HVDC</b> Exposure</span><span class="strip-open"><i></i> Executive Profile · November 2026</span></div></div>
@@ -633,7 +660,21 @@ footer{border-top:1px solid rgba(229,196,119,.18)}
 
 
 <section id="executive-edge" class="executive-edge"><div class="container"><div class="head reveal"><div class="eyebrow">EXECUTIVE EDGE • V43</div><h2>Built for complex transmission delivery.</h2><p>A concise view of the leadership strengths that matter at DGM level and above.</p></div><div class="edge-grid"><div class="edge-card reveal"><span>01</span><h3>Execution Leadership</h3><p>End-to-end control of planning, construction, commissioning readiness and site execution across high-voltage transmission programs.</p></div><div class="edge-card reveal"><span>02</span><h3>Commercial Discipline</h3><p>Strong focus on billing, cost control, contracts, vendor coordination, resource productivity and project cash-flow visibility.</p></div><div class="edge-card reveal"><span>03</span><h3>Stakeholder Control</h3><p>Structured coordination with clients, utilities, authorities, landowners, contractors and internal leadership to unblock critical paths.</p></div><div class="edge-card reveal"><span>04</span><h3>Safety & Quality</h3><p>Field-led safety culture, quality ownership and disciplined execution aligned with transmission project requirements.</p></div></div></div></section>
-<section id="contact" class="contact"><div class="container"><div class="head reveal"><div class="eyebrow">EXECUTIVE CONTACT</div><h2>Let's discuss the next transmission challenge.</h2><p>Professional enquiries, project leadership opportunities and industry collaboration.</p></div><div class="contact-grid"><div class="card reveal"><div class="item"><small>EMAIL</small><a href="mailto:msingh@manoranjansingh.in">msingh@manoranjansingh.in</a></div><div class="item"><small>PHONE</small><div class="contact-phone"><a href="tel:+919456044444" aria-label="Call Manoranjan Singh on primary number">+91 94560 44444</a><a class="call-mini" href="tel:+919456044444">☎ Call</a></div><div class="contact-phone"><a href="tel:+919430372377" aria-label="Call Manoranjan Singh on alternate number">+91 94303 72377</a><a class="call-mini" href="tel:+919430372377">☎ Call</a></div></div><div class="item"><small>LINKEDIN</small><a href="https://www.linkedin.com/in/manoranjan-singh-99737855" target="_blank" rel="noopener">LinkedIn Profile</a></div><div class="item"><small>WEBSITE</small><a href="https://manoranjansingh.in/" target="_blank" rel="noopener noreferrer" aria-label="Open Manoranjan Singh website">manoranjansingh.in ↗</a></div></div><div class="cta reveal"><div class="eyebrow">CURRENT ROLE</div><h3>Deputy General Manager – Projects (Execution)</h3><p>Karamtara Engineering Limited · ±800 kV HVDC · Fatehpur–Bhadla Project</p><div class="actions"><a class="btn primary" href="mailto:msingh@manoranjansingh.in?subject=Executive%20Resume%20Request">Request Executive Resume</a><a class="btn" href="tel:+919456044444">Call Directly</a><a class="btn" href="https://wa.me/919456044444?text=Hello%20Manoranjan%20Sir%2C%20I%20visited%20your%20professional%20portfolio." target="_blank" rel="noopener">WhatsApp</a></div></div></div></div></section>
+<section id="contact" class="contact"><div class="container"><div class="head reveal"><div class="eyebrow">EXECUTIVE CONTACT</div><h2>Let's discuss the next transmission challenge.</h2><p>Professional enquiries, project leadership opportunities and industry collaboration.</p></div><div class="contact-grid"><div class="card reveal"><div class="item"><small>EMAIL</small><a href="mailto:msingh@manoranjansingh.in">msingh@manoranjansingh.in</a></div><div class="item"><small>PHONE</small><div class="contact-phone"><a href="tel:+919456044444" aria-label="Call Manoranjan Singh on primary number">+91 94560 44444</a><a class="call-mini" href="tel:+919456044444">☎ Call</a></div><div class="contact-phone"><a href="tel:+919430372377" aria-label="Call Manoranjan Singh on alternate number">+91 94303 72377</a><a class="call-mini" href="tel:+919430372377">☎ Call</a></div></div><div class="item"><small>LINKEDIN</small><a href="https://www.linkedin.com/in/manoranjan-singh-99737855" target="_blank" rel="noopener">LinkedIn Profile</a></div><div class="item"><small>WEBSITE</small><a href="https://manoranjansingh.in/" target="_blank" rel="noopener noreferrer" aria-label="Open Manoranjan Singh website">manoranjansingh.in ↗</a></div></div><div class="cta reveal"><div class="eyebrow">CURRENT ROLE</div><h3>Deputy General Manager – Projects (Execution)</h3><p>Karamtara Engineering Limited · ±800 kV HVDC · Fatehpur–Bhadla Project</p><div class="actions"><a class="btn primary" href="mailto:msingh@manoranjansingh.in?subject=Executive%20Resume%20Request">Request Executive Resume</a><a class="btn" href="tel:+919456044444">Call Directly</a><a class="btn" href="https://wa.me/919456044444?text=Hello%20Manoranjan%20Sir%2C%20I%20visited%20your%20professional%20portfolio." target="_blank" rel="noopener">WhatsApp</a></div></div></div></div>
+<div class="card v62-enquiry-card" style="margin-top:22px">
+  <div class="eyebrow">PROFESSIONAL ENQUIRY</div>
+  <h3>Send an enquiry</h3>
+  <p>Share a brief message for professional collaboration, project leadership or industry engagement.</p>
+  <form id="v62ContactForm" class="v62-contact-form">
+    <label>Your name<input name="name" autocomplete="name" required placeholder="Enter your name"></label>
+    <label>Your email<input name="email" type="email" autocomplete="email" required placeholder="Enter your email"></label>
+    <label>Subject<input name="subject" required placeholder="Enquiry subject"></label>
+    <label>Message<textarea name="message" rows="4" required placeholder="Write your message"></textarea></label>
+    <button class="btn primary" type="submit">Prepare Email Enquiry ↗</button>
+    <small>The form opens your email app with the enquiry prepared; it does not store or transmit data on this website.</small>
+  </form>
+</div>
+</section>
 
 
 
@@ -1129,6 +1170,60 @@ document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLower
    }, {rootMargin:'-28% 0px -62% 0px',threshold:0});
    targets.forEach(section => sectionObserver.observe(section));
  }
+})();
+</script>
+
+
+<script id="v62-multipage-functions">
+(() => {
+ const path=(location.pathname.split('/').pop()||'index.html').toLowerCase();
+ const page=path==='profile.html'?'profile':path==='projects.html'?'projects':path==='career.html'?'career':path==='contact.html'?'contact':'home';
+ document.body.dataset.page=page;
+ document.querySelectorAll('[data-page-link]').forEach(a=>{
+   if(a.dataset.pageLink===page){a.classList.add('active');a.setAttribute('aria-current','page')}
+ });
+ const note=document.createElement('div');
+ note.className='container v62-page-note';
+ const labels={home:'EXECUTIVE SIGNATURE PORTFOLIO',profile:'LEADERSHIP PROFILE & CORE CAPABILITIES',projects:'TRANSMISSION PROJECT PORTFOLIO',career:'CAREER JOURNEY & RECOGNITION',contact:'CONNECT FOR PROFESSIONAL ENGAGEMENT'};
+ note.textContent=labels[page];
+ const main=document.querySelector('main');
+ if(main) main.insertBefore(note,main.firstChild);
+
+ // Lightweight bilingual interface toggle for navigation and key interface labels.
+ const translations={
+   'Home':'होम','Profile':'प्रोफाइल','Projects':'प्रोजेक्ट्स','Career & Awards':'करियर और सम्मान','Contact':'संपर्क',
+   'Send an enquiry':'पूछताछ भेजें','Your name':'आपका नाम','Your email':'आपका ईमेल','Subject':'विषय','Message':'संदेश',
+   'Prepare Email Enquiry ↗':'ईमेल तैयार करें ↗','EXECUTIVE CONTACT':'कार्यकारी संपर्क',
+   "Let's discuss the next transmission challenge.":'आइए, अगली ट्रांसमिशन चुनौती पर चर्चा करें।',
+   'Professional enquiries, project leadership opportunities and industry collaboration.':'व्यावसायिक पूछताछ, प्रोजेक्ट नेतृत्व के अवसर और उद्योग सहयोग।'
+ };
+ const originals=new Map();
+ const toggle=document.getElementById('languageToggle');
+ let hindi=false;
+ if(toggle){
+   toggle.addEventListener('click',()=>{
+     hindi=!hindi;
+     document.documentElement.lang=hindi?'hi':'en';
+     toggle.textContent=hindi?'English':'हिंदी';
+     Object.entries(translations).forEach(([en,hi])=>{
+       document.querySelectorAll('a,button,h2,h3,p,label,div,small').forEach(el=>{
+         if(el.children.length===0 && el.textContent.trim()===en){
+           if(!originals.has(el)) originals.set(el,en);
+           el.textContent=hindi?hi:originals.get(el);
+         }
+       });
+     });
+   });
+ }
+
+ const form=document.getElementById('v62ContactForm');
+ if(form) form.addEventListener('submit',e=>{
+   e.preventDefault();
+   const d=new FormData(form);
+   const subject=encodeURIComponent(String(d.get('subject')||'Professional Enquiry'));
+   const body=encodeURIComponent('Name: '+d.get('name')+'\nEmail: '+d.get('email')+'\n\n'+d.get('message'));
+   location.href='mailto:msingh@manoranjansingh.in?subject='+subject+'&body='+body;
+ });
 })();
 </script>
 
