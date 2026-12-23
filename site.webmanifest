@@ -1,11 +1,11 @@
 {
-  "name": "Manoranjan Singh | Power Transmission & EPC Leadership",
+  "name": "Manoranjan Singh | Executive Portfolio",
   "short_name": "Manoranjan Singh",
-  "start_url": "./",
+  "description": "Power Transmission, EHV/UHV and HVDC Project Leadership",
+  "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#071321",
   "theme_color": "#071321",
-  "icons": [
-    { "src": "./manoranjan-singh-logo.png?v=44", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
-  ]
+  "icons": [{"src":"./manoranjan-singh-logo.png","sizes":"512x512","type":"image/png","purpose":"any"}]
 }

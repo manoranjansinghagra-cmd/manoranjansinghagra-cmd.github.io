@@ -1,5 +1,5 @@
-const CACHE='ms-v29-final';
-const ASSETS=['./','./index.html','./Manoranjan_Singh_Resume.pdf','./manoranjan-profile.jpg','./website-qr.png','./bg-transmission-tower.png','./bg-transmission-tower-02.png','./bg-transmission-tower-03.png','./dfcc-r-k-singh-appreciation-sep-2017.png','./xtra-mile-spotlight-award-2025.jpg','./spotlight-award-certificate-2025.jpg','./certificate-of-appreciation-2025.jpg','./value-champion-2018.jpg','./award-wod-2024-runner-up.jpg','./powergrid-excellence-2014-special-honor.png','./powergrid-excellence-2014-participation-honor.png','./manoranjan-singh-logo.png','./Manoranjan_Singh.vcf','./site.webmanifest'];
-self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));
+const CACHE='manoranjan-portfolio-v64';
+const CORE=['./','./index.html','./profile.html','./projects.html','./career.html','./contact.html','./site.webmanifest','./manoranjan-singh-logo.png','./bg-transmission-tower-only.jpg','./hvdc-800kv-cinematic-hero.png'];
+self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
-self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(caches.match(e.request).then(cached=>cached||fetch(e.request).then(r=>{const copy=r.clone();caches.open(CACHE).then(c=>c.put(e.request,copy));return r}).catch(()=>caches.match('./index.html'))))});
+self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==location.origin)return;e.respondWith(caches.match(e.request).then(hit=>hit||fetch(e.request).then(res=>{if(res.ok){const copy=res.clone();caches.open(CACHE).then(c=>c.put(e.request,copy))}return res}).catch(()=>caches.match('./index.html')))))});
