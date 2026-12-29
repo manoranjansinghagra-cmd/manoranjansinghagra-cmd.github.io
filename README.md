@@ -27,3 +27,11 @@ A premium multi-page professional portfolio for power transmission, EHV/UHV and 
 - Share and clipboard features depend on browser permissions/support.
 - Contact form behavior remains as in the previous version; it prepares an email in the visitor's mail app and does not store enquiries on a server.
 - No admin dashboard, visitor tracking, or private resume is included.
+
+
+V67 NEW YEAR 2027 EXECUTIVE EDITION
+- Upload every file in this folder to public_html, replacing the previous V66 files.
+- The New Year greeting campaign is automatically displayed from 29 December 2026 through 2 January 2027 (India Standard Time). It automatically expires on 3 January 2027.
+- Includes a live countdown to 1 January 2027, share-wishes action, copy-message action, and a dismiss control.
+- Keep v67-new-year.js and v67-new-year.css alongside all five HTML pages.
+- After upload, hard-refresh the site (Ctrl+F5). Service-worker cache is versioned V67.
