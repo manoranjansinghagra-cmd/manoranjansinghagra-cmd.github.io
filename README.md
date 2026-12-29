@@ -27,3 +27,12 @@ NOTES
 - The website is a static portfolio. Contact links open email/phone/LinkedIn; no server-side enquiry database is included.
 - Hindi and English page copy is included in each page and works without a third-party translation service. Google Fonts is used for typography when internet access is available; local system fallbacks remain.
 - Keep your existing HTTPS certificate active.
+
+
+V69 COMPLETE EXECUTIVE PORTFOLIO RESTORATION
+- Restores expanded major project portfolio and project case details.
+- Restores career history from November 1997 through current assignment.
+- Restores full awards and recognition gallery: POWERGRID 2014 (two honors), DFCC 2017, Value Champion 2018, WOD-2024, Spotlight Award 2025, Certificate of Appreciation 2025 and Xtra Mile Spotlight Award 2025.
+- Adds portfolio metrics, technical capability tags and bilingual English/Hindi content in the restored sections.
+- All award and project images are included locally in this package.
+- Upload all files in this folder to public_html, replacing the previous version.
